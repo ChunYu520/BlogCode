@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { verifyToken, extractToken } from './auth.js';
+import { verifyToken, extractToken } from '../lib/auth.js';
 
 declare global {
   namespace Express {

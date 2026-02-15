@@ -34,7 +34,7 @@ services:
       SMTP_SECURE: ${SMTP_SECURE:-false}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
-      SITE_URL: ${SITE_URL:-http://localhost}
+      SITE_URL: ${SITE_URL:-http://localhost:5650}
       NODE_ENV: production
       PORT: 3000
     depends_on:
@@ -48,7 +48,7 @@ services:
     container_name: blog-frontend
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "5650:80"
     depends_on:
       - backend
 

@@ -2,6 +2,7 @@
   "name": "blog-backend",
   "version": "1.0.0",
   "description": "个人博客系统后端",
+  "type": "module",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

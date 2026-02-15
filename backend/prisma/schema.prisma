@@ -9,9 +9,9 @@ datasource db {
 
 model User {
   id            String   @id @default(uuid())
-  username      String   @unique(dbLength: 191)
+  username      String   @unique @db.VarChar(191)
   password      String
-  email         String?  @unique(dbLength: 191)
+  email         String?  @unique @db.VarChar(191)
   avatar        String?
   role          String   @default("admin")
   isVerified    Boolean  @default(false)
@@ -58,8 +58,8 @@ model PostTag {
 
 model Category {
   id          String   @id @default(uuid())
-  name        String   @unique(dbLength: 191)
-  slug        String   @unique(dbLength: 191)
+  name        String   @unique @db.VarChar(191)
+  slug        String   @unique @db.VarChar(191)
   description String?  @db.Text
   posts       Post[]
   createdAt   DateTime @default(now())
@@ -69,8 +69,8 @@ model Category {
 
 model Tag {
   id        String    @id @default(uuid())
-  name      String    @unique(dbLength: 191)
-  slug      String    @unique(dbLength: 191)
+  name      String    @unique @db.VarChar(191)
+  slug      String    @unique @db.VarChar(191)
   posts     PostTag[]
   createdAt DateTime  @default(now())
 
