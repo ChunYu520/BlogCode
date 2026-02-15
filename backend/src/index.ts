@@ -42,7 +42,7 @@ const apiLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use('/uploads', express.static('/app/uploads'));
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

@@ -18,6 +18,10 @@ const settings = ref({
   nickname: '',
   bio: '',
   favicon: '',
+  github: '',
+  email: '',
+  wechat: '',
+  qq: '',
 })
 
 const passwordForm = ref({
@@ -50,6 +54,10 @@ async function fetchSettings() {
         nickname: data.nickname || '',
         bio: data.bio || '',
         favicon: data.favicon || '',
+        github: data.github || '',
+        email: data.email || '',
+        wechat: data.wechat || '',
+        qq: data.qq || '',
       }
     }
   } catch (error) {
@@ -204,6 +212,60 @@ onMounted(fetchSettings)
                   :rows="3"
                 />
               </div>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <transition name="fade">
+              <span v-if="message" class="message">{{ message }}</span>
+            </transition>
+            <Button type="submit" variant="primary" :loading="saving">
+              保存设置
+            </Button>
+          </div>
+        </form>
+      </div>
+
+      <div class="settings-card">
+        <h2 class="card-title">
+          <Icon icon="mdi:link-variant" />
+          联系方式
+        </h2>
+        
+        <form class="settings-form" @submit.prevent="saveSettings">
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label class="form-label">
+                <Icon icon="mdi:github" class="label-icon" />
+                GitHub
+              </label>
+              <Input v-model="settings.github" placeholder="GitHub 用户名或链接" />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">
+                <Icon icon="mdi:email" class="label-icon" />
+                邮箱
+              </label>
+              <Input v-model="settings.email" placeholder="联系邮箱" type="email" />
+            </div>
+          </div>
+          
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label class="form-label">
+                <Icon icon="mdi:wechat" class="label-icon" />
+                微信
+              </label>
+              <Input v-model="settings.wechat" placeholder="微信号" />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">
+                <Icon icon="mdi:qqchat" class="label-icon" />
+                QQ
+              </label>
+              <Input v-model="settings.qq" placeholder="QQ号" />
             </div>
           </div>
           
@@ -396,6 +458,14 @@ onMounted(fetchSettings)
   align-items: flex-start;
 }
 
+.form-row.two-col {
+  gap: 16px;
+}
+
+.form-row.two-col .form-group {
+  flex: 1;
+}
+
 .avatar-upload,
 .favicon-upload {
   display: flex;
@@ -487,9 +557,17 @@ onMounted(fetchSettings)
 }
 
 .form-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-text-secondary);
+}
+
+.label-icon {
+  font-size: 1rem;
+  color: var(--color-primary);
 }
 
 .form-actions {
@@ -519,6 +597,10 @@ onMounted(fetchSettings)
   .form-row {
     flex-direction: column;
     align-items: center;
+  }
+  
+  .form-row.two-col {
+    align-items: stretch;
   }
   
   .form-fields {

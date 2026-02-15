@@ -28,8 +28,9 @@ router.get('/', async (req: Request, res: Response) => {
 
     if (search) {
       where.OR = [
-        { title: { contains: search, mode: 'insensitive' } },
-        { content: { contains: search, mode: 'insensitive' } },
+        { title: { contains: search } },
+        { content: { contains: search } },
+        { summary: { contains: search } },
       ];
     }
 

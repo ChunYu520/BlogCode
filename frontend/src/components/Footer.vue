@@ -14,6 +14,14 @@ interface FriendLink {
 const settingsStore = useSettingsStore()
 const friendLinks = ref<FriendLink[]>([])
 
+function formatUrl(url: string): string {
+  if (!url) return '#'
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url
+  }
+  return 'https://' + url
+}
+
 async function fetchFriendLinks() {
   try {
     const res = await fetch('/api/friend-links')
@@ -59,7 +67,7 @@ onMounted(() => {
           <a
             v-for="link in friendLinks"
             :key="link.id"
-            :href="link.url"
+            :href="formatUrl(link.url)"
             target="_blank"
             rel="noopener noreferrer"
             class="friend-item"
@@ -86,11 +94,17 @@ onMounted(() => {
       <div class="footer-bottom">
         <p class="copyright">{{ settingsStore.settings.footerText }}</p>
         <div class="footer-social">
-          <a href="https://github.com" target="_blank" rel="noopener" class="social-link">
+          <a v-if="settingsStore.settings.github" :href="formatUrl(settingsStore.settings.github)" target="_blank" rel="noopener" class="social-link">
             <Icon icon="mdi:github" />
           </a>
-          <a href="mailto:hello@example.com" class="social-link">
+          <a v-if="settingsStore.settings.email" :href="'mailto:' + settingsStore.settings.email" class="social-link">
             <Icon icon="mdi:email" />
+          </a>
+          <a v-if="settingsStore.settings.wechat" href="javascript:void(0)" class="social-link" :title="'微信: ' + settingsStore.settings.wechat">
+            <Icon icon="mdi:wechat" />
+          </a>
+          <a v-if="settingsStore.settings.qq" :href="'https://wpa.qq.com/msgrd?v=3&uin=' + settingsStore.settings.qq + '&site=qq&menu=yes'" target="_blank" class="social-link">
+            <Icon icon="mdi:qqchat" />
           </a>
         </div>
       </div>

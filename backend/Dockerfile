@@ -9,8 +9,6 @@ RUN npm ci
 
 COPY . .
 RUN npx prisma generate
-RUN npx tsx src/index.ts --version || true
-RUN npm pkg set scripts.build="tsx --no-warnings src/index.ts || echo 'build check'"
 
 FROM node:20-alpine AS runner
 
@@ -26,6 +24,7 @@ COPY --from=builder /app/package.json ./
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/src ./src
 
+RUN mkdir -p /app/uploads && chown -R appuser:nodejs /app/uploads
 RUN chown -R appuser:nodejs /app
 
 USER appuser

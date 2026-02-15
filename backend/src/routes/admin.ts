@@ -8,11 +8,8 @@ import prisma from '../lib/prisma.js';
 import { authMiddleware } from '../middleware/auth.js';
 import { generateToken, comparePassword, hashPassword } from '../lib/auth.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '../../uploads'),
+  destination: '/app/uploads',
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname);
     cb(null, `${uuidv4()}${ext}`);

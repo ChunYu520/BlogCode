@@ -11,6 +11,10 @@ export interface Settings {
   nickname: string
   bio: string
   favicon: string
+  github: string
+  email: string
+  wechat: string
+  qq: string
 }
 
 export const useSettingsStore = defineStore('settings', () => {
@@ -24,6 +28,10 @@ export const useSettingsStore = defineStore('settings', () => {
     nickname: '清风',
     bio: '',
     favicon: '',
+    github: '',
+    email: '',
+    wechat: '',
+    qq: '',
   })
 
   function applySiteMeta() {
