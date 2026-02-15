@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  username      String   @unique(dbLength: 191)
+  password      String
+  email         String?  @unique(dbLength: 191)
+  avatar        String?
+  role          String   @default("admin")
+  isVerified    Boolean  @default(false)
+  verifyToken   String?
+  createdAt     DateTime @default(now())
+  posts         Post[]
+
+  @@index([username])
+  @@index([email])
+}
+
+model Post {
+  id          String      @id @default(uuid())
+  title       String
+  content     String      @db.LongText
+  summary     String?     @db.Text
+  cover       String?
+  published   Boolean     @default(false)
+  views       Int         @default(0)
+  likes       Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  categoryId  String?
+  category    Category?   @relation(fields: [categoryId], references: [id])
+  tags        PostTag[]
+  comments    Comment[]
+  likeRecords PostLike[]
+  authorId    String?
+  author      User?       @relation(fields: [authorId], references: [id])
+  
+  @@index([categoryId])
+  @@index([createdAt])
+  @@index([published])
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String   @unique(dbLength: 191)
+  slug        String   @unique(dbLength: 191)
+  description String?  @db.Text
+  posts       Post[]
+  createdAt   DateTime @default(now())
+
+  @@index([slug])
+}
+
+model Tag {
+  id        String    @id @default(uuid())
+  name      String    @unique(dbLength: 191)
+  slug      String    @unique(dbLength: 191)
+  posts     PostTag[]
+  createdAt DateTime  @default(now())
+
+  @@index([slug])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  nickname  String
+  email     String
+  content   String   @db.Text
+  status    Int      @default(0)
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  ip        String?
+
+  @@index([postId])
+  @@index([status])
+}
+
+model PostLike {
+  id        String   @id @default(uuid())
+  postId    String
+  ip        String
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, ip, createdAt])
+  @@index([postId])
+}
+
+model Setting {
+  key   String @id @db.VarChar(191)
+  value String @db.Text
+}
+
+model FriendLink {
+  id          String   @id @default(uuid())
+  name        String
+  url         String
+  avatar      String?
+  description String?  @db.Text
+  status      Int      @default(1)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([status])
+}
+
+model VerifyCode {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  type      String
+  used      Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email, type])
+}
